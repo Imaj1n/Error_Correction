@@ -1,0 +1,1025 @@
+---
+title: "Surface Code Distance-3: Dari Keadaan $|00\\dots 0\\rangle$ ke Deteksi Error Bit-Flip & Dinamika Anyon"
+subtitle: "Artikel Interaktif & Dashboard Visualisasi Stabilizer, Proyektor Kuantum, Kisi $3 \\times 3$, dan Perambatan Energi"
+author: "Quantum Error Correction Notes"
+date: today
+lang: id
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    toc-title: "Daftar Isi"
+    number-sections: true
+    embed-resources: true
+    smooth-scroll: true
+    page-layout: article
+    html-math-method: mathjax
+---
+
+```{=html}
+<style>
+:root {
+  --bg-page: #fafafa;
+  --bg-card: #ffffff;
+  --bg-subtle: #f4f4f5;
+  --border-soft: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text-main: #18181b;
+  --text-muted: #71717a;
+  --accent-primary: #27272a;
+  --accent-blue: #3b82f6;
+  --accent-red: #dc2626;
+  --accent-green: #16a34a;
+  --accent-amber: #d97706;
+}
+
+body {
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#quarto-content {
+  background: transparent;
+}
+
+main.content {
+  background: var(--bg-card);
+  padding: 2.2rem 2.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.hero-banner {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  padding: 1.5rem 1.75rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--accent-primary);
+}
+
+.hero-banner h4 {
+  color: var(--text-muted);
+  margin-top: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.hero-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.hero-step {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+.hero-step strong {
+  display: block;
+  color: var(--text-main);
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.dashboard-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 1.35rem;
+  margin: 1.5rem 0 2rem 0;
+}
+
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.dashboard-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.badge-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+}
+
+.badge-neutral { background: #f4f4f5; color: #3f3f46; border-color: #e4e4e7; }
+.badge-emerald { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+.badge-rose { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.badge-amber { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+
+.kpi-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+}
+
+.kpi-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kpi-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 0.2rem;
+  color: var(--text-main);
+}
+
+.btn-group-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.dash-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-main);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dash-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.dash-btn.active {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+}
+
+.dash-btn.btn-danger {
+  background: #ffffff;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.dash-btn.btn-danger:hover {
+  background: #fef2f2;
+}
+
+.dash-btn.btn-success {
+  background: #ffffff;
+  color: #15803d;
+  border-color: #bbf7d0;
+}
+
+.dash-btn.btn-success:hover {
+  background: #f0fdf4;
+}
+
+.two-col-dash {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .two-col-dash {
+    grid-template-columns: 1fr;
+  }
+}
+
+.svg-stage {
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.log-box {
+  background: var(--bg-page);
+  color: #3f3f46;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.ket-chip {
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 0.4rem 0.55rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--text-main);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ket-chip.highlight-pair {
+  background: #f4f4f5;
+  border-color: #52525b;
+  font-weight: 600;
+}
+
+.callout-analogy {
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--accent-primary);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 6px 6px 0;
+  margin: 1.2rem 0;
+}
+
+.callout-physics {
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid #71717a;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 6px 6px 0;
+  margin: 1.2rem 0;
+}
+
+.qubit-node {
+  cursor: pointer;
+}
+.qubit-node:hover circle {
+  stroke-width: 3.5;
+}
+
+@keyframes pulseAnyon {
+  0% { r: 15; opacity: 0.55; }
+  50% { r: 19; opacity: 0.25; }
+  100% { r: 15; opacity: 0.55; }
+}
+
+.anyon-pulse {
+  animation: pulseAnyon 1.8s infinite ease-in-out;
+}
+</style>
+```
+
+::: {.hero-banner}
+#### Peta Alur Pembelajaran
+Artikel interaktif ini menyusun mekanisme **Surface Code jarak-3 (_distance-3_)** secara runut dari fondasi aljabar hingga dinamika fisika kuasipartikel:
+```{=html}
+<div class="hero-flow">
+  <div class="hero-step"><strong>1. Aturan Grup Stabilizer</strong>Menentukan \(n-k=8\) generator yang saling komutatif pada kisi 2D.</div>
+  <div class="hero-step"><strong>2. Pembangkitan \(|0_L\rangle\)</strong>Mengubah \(|000000000\rangle\) dengan proyektor \(\prod(I+S_{Xi})\).</div>
+  <div class="hero-step"><strong>3. Penyusunan Kisi \(3\times 3\)</strong>Menempatkan 9 Data Qubit &amp; 4 Detektor Paritas (\(Z_a\)–\(Z_d\)).</div>
+  <div class="hero-step"><strong>4. Error &amp; Energi Anyon</strong>Mendeteksi <em>bit-flip</em>, perambatan energi, dan anihilasi (\(X\cdot X=I\)).</div>
+</div>
+```
+:::
+
+---
+
+# Cara Mendapatkan Grup Stabilizer pada Surface Code
+
+Sebelum menyentuh keadaan awal $|000000000\rangle$ atau menggambar kisi detektor, pertanyaan mendasar pertama adalah: **bagaimana kita menentukan himpunan operator stabilizer $\mathcal{S}$?**
+
+Kita tidak menebak-nebak operator $S$ secara acak. Dalam mekanika kuantum dan arsitektur cip kuantum datar, terdapat **4 aturan ketat** untuk menyusun daftar generator grup stabilizer pada sistem $n$ qubit fisik yang menyandikan $k$ qubit logis (untuk *Surface Code distance-3*, kita memakai **$n = 9$ Data Qubit** dan **$k = 1$ Qubit Logis**).
+
+## Empat Aturan Penentuan Generator
+
+1. **Aturan 1 — Jumlah Generator Harus $n - k$:**
+   Setiap generator stabilizer yang saling bebas memotong ruang Hilbert menjadi dua (membuang setengah derajat kebebasan, hanya mempertahankan subruang eigen $+1$). Untuk mengunci $n = 9$ qubit fisik agar menyisakan tepat $k = 1$ derajat kebebasan (1 qubit logis), kita wajib memiliki:
+   $$n - k = 9 - 1 = \mathbf{8\text{ generator stabilizer yang saling bebas}}$$
+   Kedelapan generator ini dibagi seimbang menjadi **4 generator tipe-$X$** ($S_{X1}, S_{X2}, S_{X3}, S_{X4}$) dan **4 generator tipe-$Z$** ($S_{Z1}, S_{Z2}, S_{Z3}, S_{Z4}$).
+
+2. **Aturan 2 — Semua Stabilizer Harus Saling Komutatif ($S_i S_j = S_j S_i$):**
+   Dalam mekanika kuantum, dua observabel hanya dapat diukur secara bersamaan dan memiliki keadaan dasar bersama jika keduanya saling komutatif.
+   - Sesama operator $X$ selalu komutatif; sesama operator $Z$ juga selalu komutatif.
+   - Agar generator $X$ dan generator $Z$ saling komutatif, **jumlah qubit tempat mereka bertumpang tindih (_overlap_) wajib berjumlah GENAP (0, 2, atau 4 qubit)**. Setiap satu tumpang tindih menghasilkan tanda minus ($XZ = -ZX$), sehingga tumpang tindih genap saling meniadakan: $(-1) \times (-1) = +1$.
+
+3. **Aturan 3 — Keterbatasan Perangkat Keras (Interaksi Lokal 2D):**
+   Secara aljabar murni kita bebas memilih kombinasi qubit mana saja selama memenuhi Aturan 1 dan 2. Namun pada cip kuantum 2D, setiap stabilizer dibatasi hanya menghubungkan **tetangga terdekat (2 atau 4 qubit)** dalam pola papan catur (*rotated surface code*):
+   - **4 Generator $X$** (*rough boundaries* atas/bawah):
+     $$S_{X1} = X_1 X_2, \quad S_{X2} = X_2 X_3 X_5 X_6, \quad S_{X3} = X_4 X_5 X_7 X_8, \quad S_{X4} = X_8 X_9$$
+   - **4 Generator $Z$** (*smooth boundaries* kiri/kanan):
+     $$S_{Z1} = Z_1 Z_2 Z_4 Z_5, \quad S_{Z2} = Z_4 Z_7, \quad S_{Z3} = Z_3 Z_6, \quad S_{Z4} = Z_5 Z_6 Z_8 Z_9$$
+
+4. **Aturan 4 — Membentuk Grup Stabilizer ($\mathcal{S}$) & Operator Logis:**
+   Ketika kedelapan generator ini dikalikan dalam berbagai kombinasi (misalnya $S_{X1} \cdot S_{X2} = X_1 X_3 X_5 X_6$), seluruh **$2^8 = 256$ operator** yang dihasilkan membentuk struktur matematika bernama **Grup Stabilizer ($\mathcal{S}$)**.
+   - **Grup Stabilizer** bertugas mendeteksi error: setiap error yang *tidak komutatif* dengan salah satu dari 8 generator akan memicu alarm sindrom `-1`.
+   - **Operator Logis ($X_L$ dan $Z_L$)** adalah operator yang **komutatif dengan semua 8 generator** (tidak memicu alarm), tetapi **bukan anggota grup $\mathcal{S}$** (sehingga ia benar-benar mengubah keadaan logis $|0_L\rangle \leftrightarrow |1_L\rangle$). Pada kisi $3\times 3$ ini:
+     $$X_L = X_1 X_4 X_7 \quad (\text{kolom vertikal}), \qquad Z_L = Z_1 Z_2 Z_3 \quad (\text{baris horizontal})$$
+
+## Dashboard 1: Pemeriksa Komutativitas Generator Stabilizer
+
+Pilih pasangan generator $S_{Xi}$ dan $S_{Zj}$ di bawah ini untuk memverifikasi secara visual bahwa jumlah qubit yang bertumpang tindih (*overlap*) selalu **genap (0 atau 2)** sehingga seluruh grup stabilizer saling komutatif.
+
+```{=html}
+<div class="dashboard-panel" id="comm-dashboard">
+  <div class="dashboard-header">
+    <div class="dashboard-title">
+      <span>Verifikator Aturan 2 &amp; 3: Kisi Rotated Surface Code (8 Generator)</span>
+      <span class="badge-pill badge-emerald" id="comm-status-badge">Komutatif (Overlap = 2)</span>
+    </div>
+    <div style="font-size:0.82rem; color:#71717a;">Klik tombol generator X dan Z untuk melihat irisan qubit</div>
+  </div>
+
+  <div class="two-col-dash">
+    <div>
+      <div style="font-size:0.8rem; font-weight:600; color:#3f3f46; margin-bottom:0.35rem;">Pilih Generator Tipe-X:</div>
+      <div class="btn-group-row" id="x-gen-btns">
+        <button class="dash-btn active" data-x="SX1">S<sub>X1</sub> = X<sub>1</sub>X<sub>2</sub></button>
+        <button class="dash-btn" data-x="SX2">S<sub>X2</sub> = X<sub>2</sub>X<sub>3</sub>X<sub>5</sub>X<sub>6</sub></button>
+        <button class="dash-btn" data-x="SX3">S<sub>X3</sub> = X<sub>4</sub>X<sub>5</sub>X<sub>7</sub>X<sub>8</sub></button>
+        <button class="dash-btn" data-x="SX4">S<sub>X4</sub> = X<sub>8</sub>X<sub>9</sub></button>
+      </div>
+
+      <div style="font-size:0.8rem; font-weight:600; color:#3f3f46; margin-bottom:0.35rem;">Pilih Generator Tipe-Z:</div>
+      <div class="btn-group-row" id="z-gen-btns">
+        <button class="dash-btn active" data-z="SZ1">S<sub>Z1</sub> = Z<sub>1</sub>Z<sub>2</sub>Z<sub>4</sub>Z<sub>5</sub></button>
+        <button class="dash-btn" data-z="SZ2">S<sub>Z2</sub> = Z<sub>4</sub>Z<sub>7</sub></button>
+        <button class="dash-btn" data-z="SZ3">S<sub>Z3</sub> = Z<sub>3</sub>Z<sub>6</sub></button>
+        <button class="dash-btn" data-z="SZ4">S<sub>Z4</sub> = Z<sub>5</sub>Z<sub>6</sub>Z<sub>8</sub>Z<sub>9</sub></button>
+      </div>
+
+      <div class="kpi-grid" style="margin-top:0.8rem;">
+        <div class="kpi-card">
+          <div class="kpi-label">Qubit Overlap</div>
+          <div class="kpi-value" id="comm-overlap-list">D₁, D₂</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Jumlah Irisan</div>
+          <div class="kpi-value" id="comm-overlap-count">2 (Genap)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Hasil Komutasi</div>
+          <div class="kpi-value" id="comm-sign" style="color:#15803d;">(-1)² = +1</div>
+        </div>
+      </div>
+
+      <div class="callout-analogy" style="margin-bottom:0; font-size:0.86rem;" id="comm-explanation">
+        <strong>S<sub>X1</sub></strong> (D₁, D₂) dan <strong>S<sub>Z1</sub></strong> (D₁, D₂, D₄, D₅) bertumpang tindih di <strong>2 qubit</strong> (D₁ dan D₂). Karena 2 adalah genap, dua tanda minus dari <em>XZ = −ZX</em> saling meniadakan sehingga <em>S<sub>X1</sub>S<sub>Z1</sub> = S<sub>Z1</sub>S<sub>X1</sub></em>.
+      </div>
+    </div>
+
+    <div class="svg-stage">
+      <svg id="comm-svg" viewBox="0 0 320 300" width="100%" style="max-width:310px;">
+        <!-- Plaquette backgrounds (minimalist palette) -->
+        <rect x="60" y="50" width="100" height="100" rx="6" fill="#fffbeb" stroke="#d97706" stroke-dasharray="4 3" stroke-width="1.2"/>
+        <text x="110" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">S_Z1</text>
+
+        <rect x="160" y="50" width="100" height="100" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-dasharray="4 3" stroke-width="1.2"/>
+        <text x="210" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4ed8">S_X2</text>
+
+        <rect x="60" y="150" width="100" height="100" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-dasharray="4 3" stroke-width="1.2"/>
+        <text x="110" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4ed8">S_X3</text>
+
+        <rect x="160" y="150" width="100" height="100" rx="6" fill="#fffbeb" stroke="#d97706" stroke-dasharray="4 3" stroke-width="1.2"/>
+        <text x="210" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">S_Z4</text>
+
+        <!-- Boundary labels -->
+        <text x="110" y="32" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">S_X1 (1,2)</text>
+        <text x="210" y="278" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">S_X4 (8,9)</text>
+        <text x="26" y="204" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">S_Z2</text>
+        <text x="294" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">S_Z3</text>
+
+        <!-- Data Qubits D1..D9 -->
+        <g id="comm-qubits"></g>
+      </svg>
+    </div>
+  </div>
+</div>
+```
+
+---
+
+# Pembangkitan Keadaan Logis $|0_L\rangle$ dari Keadaan Awal $|000000000\rangle$
+
+Setelah grup stabilizer $\mathcal{S}$ terbentuk, langkah berikutnya adalah **membangkitkan keadaan logis $|0_L\rangle$** yang merupakan *codeword* stabil ($S|\psi\rangle = +1|\psi\rangle$ untuk seluruh $S \in \mathcal{S}$).
+
+## Mengapa $|000000000\rangle$ Belum Termasuk Keadaan Stabilizer?
+
+Sering muncul kesalahpahaman bahwa keadaan awal $|000000000\rangle$ sudah memenuhi $S|\psi\rangle = +1|\psi\rangle$. Faktanya, **definisi $S|\psi\rangle = +1|\psi\rangle$ hanya berlaku untuk keadaan yang SUDAH JADI ($|0_L\rangle$)**, bukan keadaan awal $|000000000\rangle$.
+
+- **Pada $|000000000\rangle$:** Jika kita kenakan $S_{X1} = X_1 X_2$ secara langsung:
+  $$S_{X1}|000000000\rangle = |110000000\rangle \neq |000000000\rangle$$
+  Keadaan berubah karena $|000000000\rangle$ belum merupakan superposisi simetris terhadap $X$-stabilizer.
+- **Peran Proyektor $\frac{1}{2}(I + S)$ saat *Encoding*:**
+  Operator $S$ saja sifatnya membalik (*flip*), sehingga keadaan lama hilang digantikan keadaan baru. Untuk membentuk **superposisi** antara keadaan sebelum dan sesudah dibalik, kita membutuhkan dua cabang:
+  1. **Cabang "Diam saja":** Diwakili oleh matriks identitas $I$ ($I|000\rangle = |000\rangle$).
+  2. **Cabang "Dibalik":** Diwakili oleh operator $S$ ($S|000\rangle = |110\rangle$).
+
+  Ketika dijumlahkan menjadi $(I + S)$ dan dikenakan pada $|\psi\rangle$:
+  $$(I + S)|000\rangle = I|000\rangle + S|000\rangle = |000\rangle + |110\rangle$$
+
+  **Bukti Matematis $(I + S)$ Menghasilkan Eigenvalue `+1`:**
+  Karena setiap operator Pauli bersifat involutori ($S^2 = I$), menguji hasil $(I + S)|\psi\rangle$ dengan $S$ memberikan:
+  $$S\big[(I+S)|\psi\rangle\big] = (S\cdot I + S^2)|\psi\rangle = (S + I)|\psi\rangle = +1\big[(I+S)|\psi\rangle\big]$$
+  Oleh karena itu, $\frac{1}{2}(I + S)$ disebut **operator proyektor ke ruang eigen `+1`**.
+
+::: {.callout-analogy}
+**Analogi Ringkas:**
+- **$|000000000\rangle$** = Adonan mentah (belum memenuhi $S|\psi\rangle = +1|\psi\rangle$).
+- **$\frac{1}{4}\prod_{i=1}^4 (I + S_{Xi})$** = Cetakan/oven proyektor untuk mematangkan adonan.
+- **$|0_L\rangle$** = Kue yang sudah matang dan kebal terhadap seluruh operator stabilizer $S$.
+:::
+
+## Penjabaran $|0_L\rangle$ dan Keadaan $|1_L\rangle$
+
+Karena terdapat 4 operator $X$-stabilizer yang saling bebas, kita menerapkan keempat proyektor secara berurutan pada $|000000000\rangle$:
+
+$$|0_L\rangle = \frac{1}{4}\prod_{i=1}^{4}(I + S_{Xi})|000000000\rangle$$
+
+Hasilnya adalah superposisi terbelit (*entangled*) merata dari $2^4 = \mathbf{16\text{ basis state}}$ (diurutkan $D_1D_2D_3\;D_4D_5D_6\;D_7D_8D_9$):
+
+$$\begin{aligned}
+|0_L\rangle = \frac{1}{4}\Big(
+&|000\;000\;000\rangle + |110\;000\;000\rangle + |011\;011\;000\rangle + |000\;110\;110\rangle \\
++&|000\;000\;011\rangle + |101\;011\;000\rangle + |110\;110\;110\rangle + |110\;000\;011\rangle \\
++&|011\;101\;110\rangle + |011\;011\;011\rangle + |000\;110\;101\rangle + |101\;101\;110\rangle \\
++&|101\;011\;011\rangle + |110\;110\;101\rangle + |011\;101\;101\rangle + |101\;101\;101\rangle \Big)
+\end{aligned}$$
+
+Sedangkan untuk membangkitkan keadaan logis **$|1_L\rangle$**, kita cukup menerapkan operator logis $X_L = X_1 X_4 X_7$ (membalik satu kolom penuh dari atas ke bawah) pada setiap suku $|0_L\rangle$:
+
+$$|1_L\rangle = X_L |0_L\rangle = \frac{1}{4}\Big(|100\;100\;100\rangle + |010\;100\;100\rangle + \dots + |001\;001\;001\rangle\Big)$$
+
+## Dashboard 2: Simulator Pembangkitan Proyektor $(I + S_{Xi})$
+
+Aktifkan proyektor satu per satu dari $|000\;000\;000\rangle$ untuk melihat bagaimana superposisi berkembang menjadi 16 suku terbelit, dan uji aksi $S_{X1}$ untuk melihat suku-suku tersebut **hanya bertukar posisi di dalam pasangan** ($S_{X1}|0_L\rangle = +1|0_L\rangle$).
+
+```{=html}
+<div class="dashboard-panel" id="proj-dashboard">
+  <div class="dashboard-header">
+    <div class="dashboard-title">
+      <span>Builder Keadaan Kuantum dari \(|000\;000\;000\rangle\)</span>
+      <span class="badge-pill badge-neutral" id="proj-count-badge">1 Basis State</span>
+    </div>
+    <div class="btn-group-row" style="margin-bottom:0;">
+      <button class="dash-btn" id="btn-apply-sx1">Uji Kenakan S<sub>X1</sub> (X<sub>1</sub>X<sub>2</sub>)</button>
+      <button class="dash-btn" id="btn-toggle-xl">Terapkan X<sub>L</sub> (|0<sub>L</sub>⟩ ↔ |1<sub>L</sub>⟩)</button>
+      <button class="dash-btn" id="btn-proj-all">Aktifkan Semua (|0<sub>L</sub>⟩)</button>
+      <button class="dash-btn" id="btn-proj-reset">Reset |000...0⟩</button>
+    </div>
+  </div>
+
+  <div class="btn-group-row" id="proj-toggles">
+    <label class="dash-btn" style="display:inline-flex; align-items:center; gap:0.4rem;">
+      <input type="checkbox" class="proj-cb" value="0"> (I + S<sub>X1</sub>) [X<sub>1</sub>X<sub>2</sub>]
+    </label>
+    <label class="dash-btn" style="display:inline-flex; align-items:center; gap:0.4rem;">
+      <input type="checkbox" class="proj-cb" value="1"> (I + S<sub>X2</sub>) [X<sub>2</sub>X<sub>3</sub>X<sub>5</sub>X<sub>6</sub>]
+    </label>
+    <label class="dash-btn" style="display:inline-flex; align-items:center; gap:0.4rem;">
+      <input type="checkbox" class="proj-cb" value="2"> (I + S<sub>X3</sub>) [X<sub>4</sub>X<sub>5</sub>X<sub>7</sub>X<sub>8</sub>]
+    </label>
+    <label class="dash-btn" style="display:inline-flex; align-items:center; gap:0.4rem;">
+      <input type="checkbox" class="proj-cb" value="3"> (I + S<sub>X4</sub>) [X<sub>8</sub>X<sub>9</sub>]
+    </label>
+  </div>
+
+  <div id="proj-feedback" style="font-size:0.86rem; color:#3f3f46; margin-bottom:0.5rem;">
+    Keadaan awal: <strong>|000 000 000⟩</strong> (adonan mentah — belum stabil terhadap S<sub>Xi</sub>).
+  </div>
+
+  <div class="state-grid" id="proj-state-grid"></div>
+</div>
+```
+
+---
+
+# Penyusunan Kisi $3 \times 3$ dengan Grup Stabilizer
+
+Sekarang kita siap menyusun arsitektur **Surface Code jarak-3 (_distance-3_)** secara konkret untuk mendeteksi kesalahan _bit-flip_ (kesalahan $X$).
+
+Bayangkan papan catur $3 \times 3$ berisi **9 Data Qubit** ($D_1$ sampai $D_9$) yang menyimpan informasi kuantum terbelit $|0_L\rangle$ atau $|1_L\rangle$. Di tengah setiap kotak, diletakkan **Z-Measure Qubit (Ancilla Detektor)**—kita sebut **$Z_a, Z_b, Z_c, Z_d$**—yang tugas khususnya adalah memeriksa **paritas** dari 4 Data Qubit di sekelilingnya:
+
+$$
+\begin{aligned}
+Z_a &= Z_1 \otimes Z_2 \otimes Z_4 \otimes Z_5 \quad (\text{memeriksa } D_1, D_2, D_4, D_5) \\
+Z_b &= Z_2 \otimes Z_3 \otimes Z_5 \otimes Z_6 \quad (\text{memeriksa } D_2, D_3, D_5, D_6) \\
+Z_c &= Z_4 \otimes Z_5 \otimes Z_7 \otimes Z_8 \quad (\text{memeriksa } D_4, D_5, D_7, D_8) \\
+Z_d &= Z_5 \otimes Z_6 \otimes Z_8 \otimes Z_9 \quad (\text{memeriksa } D_5, D_6, D_8, D_9)
+\end{aligned}
+$$
+
+Di perangkat keras nyata, setiap detektor $Z_a$–$Z_d$ diwujudkan dengan meletakkan **1 qubit pembantu (*ancilla qubit*)** di tengah kotak yang dihubungkan lewat 4 gerbang **CNOT** ke keempat Data Qubit tetangganya.
+
+**Kondisi Normal (Ground State):**
+Semua detektor membaca **paritas genap** (hasil pengukuran = **`+1`**). Dalam sudut pandang fisika benda terkondensasi, kondisi seluruh detektor bernilai `+1` adalah **keadaan dasar (_ground state_)**—tidak ada partikel eksitasi (*anyon*) yang muncul.
+
+> **Mengapa Informasi Kuantum Tidak Rusak Saat Diukur?**
+> Selama siklus pengukuran, kita **tidak pernah mengukur nilai $D_1$–$D_9$ secara langsung**. Kita hanya bertanya kepada detektor $Z$: *"Apakah jumlah bit `1` di keempat tetanggamu genap atau ganjil?"* Karena nilai individu setiap qubit tetap tersembunyi, superposisi 16 suku di dalam $|0_L\rangle$ dan $|1_L\rangle$ tetap terjaga utuh.
+
+---
+
+# Deteksi Error Bit-Flip & Hubungannya dengan Perambatan Energi (Anyon)
+
+Apa yang terjadi ketika gangguan lingkungan menembakkan error *bit-flip* ($X$) pada Data Qubit, misalnya di tengah kisi ($D_5$) atau di tepi ($D_2$)? Di sinilah sudut pandang **algoritma sindrom** dan **fisika perambatan energi (kuasipartikel _anyon_)** menyatu:
+
+1. **Error di Tengah ($D_5$):**
+   Karena $D_5$ disentuh oleh keempat detektor sekaligus, membalik $D_5$ mengubah paritas seluruh kotak dari genap menjadi **ganjil**. Laporan sindrom menjadi **`Za = -1, Zb = -1, Zc = -1, Zd = -1`**. Secara algoritma, hanya ada satu qubit yang terhubung ke keempat detektor tersebut, yaitu $D_5$.
+2. **Error di Tepi ($D_2$) — Kelahiran Sepasang Anyon ($m$):**
+   $D_2$ hanya menyentuh $Z_a$ dan $Z_b$. Maka hanya **`Za = -1`** dan **`Zb = -1`** yang menyala! Secara fisis, muncul **sepasang kuasipartikel _anyon_ ($m$)** di kotak $Z_a$ dan $Z_b$, membawa energi eksitasi $\Delta E > 0$ di atas *ground state*.
+3. **Perambatan Energi (Rantai Error $D_2 \to D_5$):**
+   Jika setelah $D_2$ mengalami *bit-flip*, **$D_5$ juga ikut mengalami *bit-flip***, perhatikan apa yang terjadi pada $Z_a$ dan $Z_b$: paritasnya dibalik dua kali (kembali genap = `+1`), sedangkan $Z_c$ dan $Z_d$ berubah menjadi `-1`!
+   **Artinya secara fisis:** Sepasang *anyon* di $Z_a$ dan $Z_b$ **berpindah (merambat)** melintasi $D_5$ menuju $Z_c$ dan $Z_d$. Energi eksitasi tidak hilang—ia merambat mengikuti rantai error $X$ pada kisi!
+4. **Penyatuan Konsep: "Menghubungkan Anyon" = "Menembakkan Operator $X$":**
+   - Operator $X$ adalah **operator pencipta sekaligus penggerak *anyon*** pada batas antar-kotak.
+   - Saat *decoder* klasik menarik garis terpendek untuk menghubungkan pasangan *anyon* dan menembakkan pulsa gerbang $X$ koreksi, pulsa $X$ tersebut mendorong salah satu *anyon* melompat melintasi Data Qubit menuju kotak pasangannya.
+   - Karena *anyon* pada Surface Code bersifat ***self-inverse*** (antipartikel bagi dirinya sendiri), begitu kedua *anyon* bertabrakan di kotak yang sama, energi eksitasinya luruh kembali ke vakum (*ground state* `+1`), dan secara aljabar $X \cdot X = I$ memulihkan keadaan kuantum.
+
+## Dashboard 3: Simulasi Interaktif Bit-Flip & Perambatan Energi Anyon
+
+Klik **Data Qubit ($D_1$–$D_9$)** mana saja pada diagram kisi $3 \times 3$ di bawah ini untuk memicu/menghapus error *bit-flip* ($X$), atau gunakan tombol skenario cepat untuk mengamati sindrom, kemunculan *anyon* ($m$), perambatan energi, dan koreksi *decoder*.
+
+```{=html}
+<div class="dashboard-panel" id="sim-dashboard">
+  <div class="dashboard-header">
+    <div class="dashboard-title">
+      <span>Dashboard Simulasi Kisi \(3 \times 3\): Detektor \(Z_a\)–\(Z_d\) &amp; Anyon (\(m\))</span>
+      <span class="badge-pill badge-emerald" id="sim-state-badge">GROUND STATE (+1)</span>
+    </div>
+    <div class="btn-group-row" style="margin-bottom:0;">
+      <button class="dash-btn" id="scen-d5">Skenario: Error Tengah (D<sub>5</sub>)</button>
+      <button class="dash-btn" id="scen-d2">Skenario: Error Tepi (D<sub>2</sub>)</button>
+      <button class="dash-btn" id="scen-prop">Perambatan Energi (D<sub>2</sub> → D<sub>5</sub>)</button>
+      <button class="dash-btn btn-success" id="scen-fix">Jalankan Koreksi Decoder (X)</button>
+      <button class="dash-btn btn-danger" id="scen-reset">Reset</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Sindrom (Za, Zb, Zc, Zd)</div>
+      <div class="kpi-value" id="kpi-syndrome" style="font-size:1rem;">+1, +1, +1, +1</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Anyon (m) Aktif</div>
+      <div class="kpi-value" id="kpi-anyons">0 Partikel</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Energi Eksitasi</div>
+      <div class="kpi-value" id="kpi-energy">0 Δ (Vakum)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Qubit Terkena Error X</div>
+      <div class="kpi-value" id="kpi-errors" style="font-size:1rem;">Tidak ada</div>
+    </div>
+  </div>
+
+  <div class="two-col-dash">
+    <div class="svg-stage">
+      <svg id="lattice-svg" viewBox="0 0 360 360" width="100%" style="max-width:340px;">
+        <!-- 4 Z-Plaquette Squares (minimalist palette) -->
+        <g id="plaquette-Za" data-z="Za">
+          <rect x="60" y="60" width="120" height="120" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="120" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#334155" id="lbl-Za">Zₐ</text>
+          <text x="120" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b" id="val-Za">+1</text>
+        </g>
+
+        <g id="plaquette-Zb" data-z="Zb">
+          <rect x="180" y="60" width="120" height="120" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="240" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#334155" id="lbl-Zb">Z<tspan dy="3" font-size="11">b</tspan></text>
+          <text x="240" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b" id="val-Zb">+1</text>
+        </g>
+
+        <g id="plaquette-Zc" data-z="Zc">
+          <rect x="60" y="180" width="120" height="120" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="120" y="234" text-anchor="middle" font-size="16" font-weight="700" fill="#334155" id="lbl-Zc">Z<tspan dy="3" font-size="11">c</tspan></text>
+          <text x="120" y="254" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b" id="val-Zc">+1</text>
+        </g>
+
+        <g id="plaquette-Zd" data-z="Zd">
+          <rect x="180" y="180" width="120" height="120" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="240" y="234" text-anchor="middle" font-size="16" font-weight="700" fill="#334155" id="lbl-Zd">Z<tspan dy="3" font-size="11">d</tspan></text>
+          <text x="240" y="254" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b" id="val-Zd">+1</text>
+        </g>
+
+        <!-- Anyon particle indicators layer -->
+        <g id="anyon-layer"></g>
+
+        <!-- 9 Data Qubits layer -->
+        <g id="data-qubits-layer"></g>
+      </svg>
+    </div>
+
+    <div>
+      <div style="font-size:0.82rem; font-weight:600; color:#3f3f46; margin-bottom:0.4rem;">
+        Log Diagnosa &amp; Dinamika Fisika:
+      </div>
+      <div class="log-box" id="sim-log">
+        <div>[INIT] Sistem berada pada <strong>Ground State</strong>.</div>
+        <div>[INFO] Seluruh detektor Zₐ, Z<sub>b</sub>, Z<sub>c</sub>, Z<sub>d</sub> membaca paritas genap (+1).</div>
+        <div>[TIPS] Klik D<sub>1</sub>–D<sub>9</sub> pada diagram kisi di kiri untuk menyuntikkan error X.</div>
+      </div>
+
+      <div class="callout-physics" style="margin-top:0.9rem; margin-bottom:0; font-size:0.85rem;">
+        <strong>Ringkasan Fisika Anyon:</strong><br>
+        Setiap kotak bernilai <code>-1</code> menandakan keberadaan 1 partikel <em>anyon</em> (\(m\)) dengan energi eksitasi \(\Delta\). Rantai error \(X\) yang panjangnya lebih dari 1 qubit memindahkan posisi <em>anyon</em> ke ujung-ujung rantai, sementara kotak di tengah rantai kembali ke <code>+1</code>.
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+---
+
+```{=html}
+<script>
+(function() {
+  // ==========================================
+  // DASHBOARD 1: COMMUTATIVITY CHECKER
+  // ==========================================
+  const xGens = {
+    SX1: { name: "S<sub>X1</sub>", qubits: [1, 2] },
+    SX2: { name: "S<sub>X2</sub>", qubits: [2, 3, 5, 6] },
+    SX3: { name: "S<sub>X3</sub>", qubits: [4, 5, 7, 8] },
+    SX4: { name: "S<sub>X4</sub>", qubits: [8, 9] }
+  };
+  const zGens = {
+    SZ1: { name: "S<sub>Z1</sub>", qubits: [1, 2, 4, 5] },
+    SZ2: { name: "S<sub>Z2</sub>", qubits: [4, 7] },
+    SZ3: { name: "S<sub>Z3</sub>", qubits: [3, 6] },
+    SZ4: { name: "S<sub>Z4</sub>", qubits: [5, 6, 8, 9] }
+  };
+  let activeX = "SX1";
+  let activeZ = "SZ1";
+
+  const qubitCoordsComm = {
+    1: [60, 50], 2: [160, 50], 3: [260, 50],
+    4: [60, 150], 5: [160, 150], 6: [260, 150],
+    7: [60, 250], 8: [160, 250], 9: [260, 250]
+  };
+
+  function renderCommDashboard() {
+    const xg = xGens[activeX];
+    const zg = zGens[activeZ];
+    const overlap = xg.qubits.filter(q => zg.qubits.includes(q));
+    const count = overlap.length;
+
+    document.getElementById("comm-overlap-list").textContent =
+      count > 0 ? overlap.map(q => `D${q}`).join(", ") : "Tidak ada";
+    document.getElementById("comm-overlap-count").textContent = `${count} (Genap)`;
+    document.getElementById("comm-sign").textContent = `(-1)^${count} = +1`;
+    document.getElementById("comm-status-badge").textContent = `Komutatif (Overlap = ${count})`;
+
+    const exp = document.getElementById("comm-explanation");
+    if (count === 0) {
+      exp.innerHTML = `<strong>${xg.name}</strong> (${xg.qubits.map(q=>"D<sub>"+q+"</sub>").join(", ")}) dan <strong>${zg.name}</strong> (${zg.qubits.map(q=>"D<sub>"+q+"</sub>").join(", ")}) tidak bertumpang tindih (<strong>0 qubit</strong>), sehingga keduanya otomatis komutatif.`;
+    } else {
+      exp.innerHTML = `<strong>${xg.name}</strong> (${xg.qubits.map(q=>"D<sub>"+q+"</sub>").join(", ")}) dan <strong>${zg.name}</strong> (${zg.qubits.map(q=>"D<sub>"+q+"</sub>").join(", ")}) bertumpang tindih di <strong>${count} qubit</strong> (${overlap.map(q=>"D<sub>"+q+"</sub>").join(", ")}). Karena genap, tanda minus dari <em>XZ = −ZX</em> saling meniadakan.`;
+    }
+
+    const g = document.getElementById("comm-qubits");
+    g.innerHTML = "";
+    for (let i = 1; i <= 9; i++) {
+      const [cx, cy] = qubitCoordsComm[i];
+      const inX = xg.qubits.includes(i);
+      const inZ = zg.qubits.includes(i);
+      let fill = "#ffffff", stroke = "#d4d4d8", textCol = "#3f3f46";
+      if (inX && inZ) {
+        fill = "#18181b"; stroke = "#18181b"; textCol = "#ffffff";
+      } else if (inX) {
+        fill = "#3b82f6"; stroke = "#2563eb"; textCol = "#ffffff";
+      } else if (inZ) {
+        fill = "#d97706"; stroke = "#b45309"; textCol = "#ffffff";
+      }
+      g.innerHTML += `
+        <circle cx="${cx}" cy="${cy}" r="16" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+        <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="600" fill="${textCol}">D${i}</text>
+      `;
+    }
+  }
+
+  document.querySelectorAll("#x-gen-btns .dash-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#x-gen-btns .dash-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeX = btn.dataset.x;
+      renderCommDashboard();
+    });
+  });
+
+  document.querySelectorAll("#z-gen-btns .dash-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#z-gen-btns .dash-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeZ = btn.dataset.z;
+      renderCommDashboard();
+    });
+  });
+  renderCommDashboard();
+
+  // ==========================================
+  // DASHBOARD 2: PROJECTOR BUILDER
+  // ==========================================
+  const sxMasks = [
+    [1,1,0, 0,0,0, 0,0,0],
+    [0,1,1, 0,1,1, 0,0,0],
+    [0,0,0, 1,1,0, 1,1,0],
+    [0,0,0, 0,0,0, 0,1,1]
+  ];
+  const xlMask = [1,0,0, 1,0,0, 1,0,0];
+  let isLogicalOne = false;
+  let swapHighlight = false;
+
+  function xorBits(a, b) {
+    return a.map((v, idx) => v ^ b[idx]);
+  }
+  function formatKet(bits) {
+    const s = bits.join("");
+    return `|${s.slice(0,3)} ${s.slice(3,6)} ${s.slice(6,9)}⟩`;
+  }
+
+  function computeStates() {
+    const cbs = Array.from(document.querySelectorAll(".proj-cb"));
+    let states = [[0,0,0, 0,0,0, 0,0,0]];
+    cbs.forEach((cb, i) => {
+      if (cb.checked) {
+        const next = [];
+        states.forEach(st => {
+          next.push(st);
+          next.push(xorBits(st, sxMasks[i]));
+        });
+        states = next;
+      }
+    });
+    if (isLogicalOne) {
+      states = states.map(st => xorBits(st, xlMask));
+    }
+    return states;
+  }
+
+  function renderProjDashboard(msg) {
+    const states = computeStates();
+    const grid = document.getElementById("proj-state-grid");
+    const badge = document.getElementById("proj-count-badge");
+    badge.textContent = `${states.length} Basis State`;
+
+    grid.innerHTML = "";
+    states.forEach(st => {
+      const chip = document.createElement("div");
+      chip.className = "ket-chip" + (swapHighlight ? " highlight-pair" : "");
+      chip.textContent = formatKet(st);
+      grid.appendChild(chip);
+    });
+
+    const fb = document.getElementById("proj-feedback");
+    if (msg) {
+      fb.innerHTML = msg;
+    } else {
+      const activeCount = Array.from(document.querySelectorAll(".proj-cb")).filter(c => c.checked).length;
+      const ketName = isLogicalOne ? "|1<sub>L</sub>⟩" : "|0<sub>L</sub>⟩";
+      if (activeCount === 0 && !isLogicalOne) {
+        fb.innerHTML = `Keadaan awal: <strong>|000 000 000⟩</strong> (adonan mentah — belum stabil terhadap S<sub>Xi</sub>).`;
+      } else if (activeCount === 4) {
+        fb.innerHTML = `Keadaan <strong>${ketName}</strong> matang! Superposisi merata dari <strong>16 basis state</strong> dengan amplitudo 1/4.`;
+      } else {
+        fb.innerHTML = `Proyektor parsial aktif (${activeCount}/4): terbentuk superposisi dari <strong>${states.length} basis state</strong>.`;
+      }
+    }
+  }
+
+  document.querySelectorAll(".proj-cb").forEach(cb => {
+    cb.addEventListener("change", () => {
+      swapHighlight = false;
+      renderProjDashboard();
+    });
+  });
+
+  document.getElementById("btn-proj-all").addEventListener("click", () => {
+    document.querySelectorAll(".proj-cb").forEach(cb => cb.checked = true);
+    isLogicalOne = false;
+    swapHighlight = false;
+    renderProjDashboard();
+  });
+
+  document.getElementById("btn-proj-reset").addEventListener("click", () => {
+    document.querySelectorAll(".proj-cb").forEach(cb => cb.checked = false);
+    isLogicalOne = false;
+    swapHighlight = false;
+    renderProjDashboard();
+  });
+
+  document.getElementById("btn-toggle-xl").addEventListener("click", () => {
+    isLogicalOne = !isLogicalOne;
+    swapHighlight = false;
+    renderProjDashboard();
+  });
+
+  document.getElementById("btn-apply-sx1").addEventListener("click", () => {
+    const cbs = Array.from(document.querySelectorAll(".proj-cb"));
+    if (!cbs[0].checked) {
+      swapHighlight = false;
+      renderProjDashboard(`<span style="color:#b91c1c; font-weight:600;">Proyektor (I + S<sub>X1</sub>) belum aktif!</span> Mengenakan S<sub>X1</sub> pada keadaan ini akan mengubah keadaan (bukan eigenstate +1).`);
+      return;
+    }
+    swapHighlight = true;
+    renderProjDashboard(`<span style="color:#15803d; font-weight:600;">S<sub>X1</sub> diterapkan!</span> Karena (I + S<sub>X1</sub>) sudah aktif, setiap pasangan suku hanya bertukar tempat di dalam kurung — keadaan kembali tepat ke dirinya sendiri (+1).`);
+  });
+
+  renderProjDashboard();
+
+  // ==========================================
+  // DASHBOARD 3: BIT-FLIP & ANYON SIMULATOR
+  // ==========================================
+  const qubitCoordsSim = {
+    1: [60, 60],  2: [180, 60],  3: [300, 60],
+    4: [60, 180], 5: [180, 180], 6: [300, 180],
+    7: [60, 300], 8: [180, 300], 9: [300, 300]
+  };
+  const zPlaquettes = {
+    Za: { qubits: [1, 2, 4, 5], center: [120, 120] },
+    Zb: { qubits: [2, 3, 5, 6], center: [240, 120] },
+    Zc: { qubits: [4, 5, 7, 8], center: [120, 240] },
+    Zd: { qubits: [5, 6, 8, 9], center: [240, 240] }
+  };
+
+  let errorSet = new Set();
+
+  function addLog(htmlLine) {
+    const box = document.getElementById("sim-log");
+    const div = document.createElement("div");
+    div.innerHTML = htmlLine;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function renderSimDashboard() {
+    const syndromes = {};
+    let anyonCount = 0;
+    for (const [zKey, info] of Object.entries(zPlaquettes)) {
+      let flips = 0;
+      info.qubits.forEach(q => { if (errorSet.has(q)) flips++; });
+      const val = (flips % 2 === 0) ? 1 : -1;
+      syndromes[zKey] = val;
+      if (val === -1) anyonCount++;
+
+      const grp = document.getElementById(`plaquette-${zKey}`);
+      const rect = grp.querySelector("rect");
+      const lbl = document.getElementById(`lbl-${zKey}`);
+      const valEl = document.getElementById(`val-${zKey}`);
+
+      if (val === -1) {
+        rect.setAttribute("fill", "#fef2f2");
+        rect.setAttribute("stroke", "#dc2626");
+        lbl.setAttribute("fill", "#b91c1c");
+        valEl.setAttribute("fill", "#b91c1c");
+        valEl.textContent = "-1 (ANYON m)";
+      } else {
+        rect.setAttribute("fill", "#f8fafc");
+        rect.setAttribute("stroke", "#cbd5e1");
+        lbl.setAttribute("fill", "#334155");
+        valEl.setAttribute("fill", "#64748b");
+        valEl.textContent = "+1";
+      }
+    }
+
+    document.getElementById("kpi-syndrome").textContent =
+      `${syndromes.Za > 0 ? "+1" : "-1"}, ${syndromes.Zb > 0 ? "+1" : "-1"}, ${syndromes.Zc > 0 ? "+1" : "-1"}, ${syndromes.Zd > 0 ? "+1" : "-1"}`;
+    document.getElementById("kpi-anyons").textContent = `${anyonCount} Partikel`;
+    document.getElementById("kpi-energy").textContent =
+      anyonCount === 0 ? "0 Δ (Vakum)" : `${anyonCount} Δ (Tereksitasi)`;
+    document.getElementById("kpi-errors").textContent =
+      errorSet.size === 0 ? "Tidak ada" : Array.from(errorSet).sort().map(q => `D${q}`).join(", ");
+
+    const badge = document.getElementById("sim-state-badge");
+    if (anyonCount === 0 && errorSet.size === 0) {
+      badge.className = "badge-pill badge-emerald";
+      badge.textContent = "GROUND STATE (+1)";
+    } else if (anyonCount === 0 && errorSet.size > 0) {
+      badge.className = "badge-pill badge-amber";
+      badge.textContent = "LOGICAL / BOUNDARY LOOP";
+    } else {
+      badge.className = "badge-pill badge-rose";
+      badge.textContent = `EXCITED STATE (${anyonCount} ANYON)`;
+    }
+
+    const anyonLayer = document.getElementById("anyon-layer");
+    anyonLayer.innerHTML = "";
+    for (const [zKey, info] of Object.entries(zPlaquettes)) {
+      if (syndromes[zKey] === -1) {
+        const [cx, cy] = info.center;
+        anyonLayer.innerHTML += `
+          <circle cx="${cx}" cy="${cy - 24}" class="anyon-pulse" r="15" fill="#dc2626" fill-opacity="0.2"/>
+          <circle cx="${cx}" cy="${cy - 24}" r="9" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="${cx}" y="${cy - 20}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">m</text>
+        `;
+      }
+    }
+
+    const qLayer = document.getElementById("data-qubits-layer");
+    qLayer.innerHTML = "";
+    for (let i = 1; i <= 9; i++) {
+      const [cx, cy] = qubitCoordsSim[i];
+      const hasErr = errorSet.has(i);
+      const fill = hasErr ? "#dc2626" : "#18181b";
+      const stroke = hasErr ? "#fecaca" : "#ffffff";
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "qubit-node");
+      g.innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>
+        <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">${hasErr ? "X·D" + i : "D" + i}</text>
+      `;
+      g.addEventListener("click", () => {
+        if (errorSet.has(i)) {
+          errorSet.delete(i);
+          addLog(`[FIX] Pulsa X kedua pada <strong>D<sub>${i}</sub></strong> (X·X = I).`);
+        } else {
+          errorSet.add(i);
+          addLog(`[ERR] Bit-flip (X) terjadi pada <strong>D<sub>${i}</sub></strong>.`);
+        }
+        renderSimDashboard();
+      });
+      qLayer.appendChild(g);
+    }
+  }
+
+  document.getElementById("scen-d5").addEventListener("click", () => {
+    errorSet = new Set([5]);
+    addLog(`[SKENARIO] Error tunggal di tengah (<strong>D<sub>5</sub></strong>): Keempat detektor (Z<sub>a</sub>, Z<sub>b</sub>, Z<sub>c</sub>, Z<sub>d</sub>) menyala -1.`);
+    renderSimDashboard();
+  });
+
+  document.getElementById("scen-d2").addEventListener("click", () => {
+    errorSet = new Set([2]);
+    addLog(`[SKENARIO] Error di tepi (<strong>D<sub>2</sub></strong>): Sepasang anyon (m) lahir di Z<sub>a</sub> dan Z<sub>b</sub>.`);
+    renderSimDashboard();
+  });
+
+  document.getElementById("scen-prop").addEventListener("click", () => {
+    errorSet = new Set([2, 5]);
+    addLog(`[PERAMBATAN] Error berlanjut D<sub>2</sub> → <strong>D<sub>5</sub></strong>: Z<sub>a</sub> &amp; Z<sub>b</sub> kembali +1, anyon melompat/merambat ke Z<sub>c</sub> &amp; Z<sub>d</sub>!`);
+    renderSimDashboard();
+  });
+
+  document.getElementById("scen-fix").addEventListener("click", () => {
+    if (errorSet.size === 0) {
+      addLog(`[DECODER] Tidak ada anyon aktif. Sistem sudah di Ground State.`);
+      return;
+    }
+    const fixed = Array.from(errorSet).sort().map(q => `D<sub>${q}</sub>`).join(", ");
+    errorSet.clear();
+    addLog(`[DECODER] Menembakkan koreksi X pada <strong>${fixed}</strong> → Anyon beranihilasi (X·X = I), kembali ke Ground State (+1)!`);
+    renderSimDashboard();
+  });
+
+  document.getElementById("scen-reset").addEventListener("click", () => {
+    errorSet.clear();
+    document.getElementById("sim-log").innerHTML = `<div>[RESET] Kembali ke <strong>Ground State (+1)</strong>.</div>`;
+    renderSimDashboard();
+  });
+
+  renderSimDashboard();
+})();
+</script>
+```
